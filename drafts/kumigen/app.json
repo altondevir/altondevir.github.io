@@ -1,0 +1,30 @@
+{
+  "draft": true,
+  "slug": "kumigen",
+  "name": "Kumigen: Paired Reader",
+  "short_name": "Kumigen",
+  "tagline": "Read a book in one language with the other right where you need it. (PLACEHOLDER copy)",
+  "meta_description": "PLACEHOLDER: Read EPUB and TXT books with a paired translation, prepared on import. By Nagaiware.",
+  "platform_line": ["Original + translation", "EPUB and TXT", "Works offline after import"],
+  "icon_glyph": "K",
+  "theme": {
+    "paper": "#F3EEE2", "surface": "#FBF8EF", "ink": "#191713", "ink-muted": "#4B463C",
+    "accent": "#B3301C", "accent-ink": "#F3EEE2", "accent-graphic": "#D9482A",
+    "line": "#D6CBB4", "line-strong": "#8F8267"
+  },
+  "labels": {"screens": ["Screens", "画面"], "features": ["Features", "機能"], "details": ["Details", "詳細"]},
+  "gallery": [
+    {"alt": "Placeholder frame: reader view with original text above and a hidden translation below.", "caption": "Reader view (placeholder)"},
+    {"alt": "Placeholder frame: tapping a sentence reveals its matching translation.", "caption": "Tap to reveal (placeholder)"},
+    {"alt": "Placeholder frame: library with reading progress.", "caption": "Library (placeholder)"}
+  ],
+  "features": [
+    {"title": "Tap to reveal the translation", "body": "PLACEHOLDER. The original text sits above; the matching translation stays hidden until you tap the sentence."},
+    {"title": "Prepared once, read anywhere", "body": "PLACEHOLDER. Translation is prepared during import, so finished books work offline after a restart."},
+    {"title": "Your place, kept", "body": "PLACEHOLDER. Reading position survives changes to text size and layout."}
+  ],
+  "details": {"Platforms": "iPhone, iPad, Android [TBD]", "Languages": "[TBD]", "Price": "[TBD]", "Privacy": "[TBD, legal review]", "Version": "[TBD]", "Updated": "[TBD]"},
+  "store": {},
+  "support_url": null,
+  "privacy_url": null
+}

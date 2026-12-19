@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{name}} — Nagaiware</title>
+<meta name="description" content="{{meta_description}}">
+<meta name="theme-color" content="{{paper}}">
+{{robots}}
+<meta property="og:title" content="{{name}} — Nagaiware">
+<meta property="og:description" content="{{tagline}}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{{canonical}}
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/app.css">
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+{{header}}
+{{draft_banner}}
+<div class="app-page app-theme" style="{{theme_style}}">
+<main id="main">
+  <div class="container">
+    <a class="back label" href="/#apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Apps</a>
+    <section class="app-hero" aria-labelledby="app-title">
+      <div class="text">
+        <div class="app-id"><div class="app-icon" aria-hidden="true">{{icon_glyph}}</div><h1 id="app-title">{{name}}</h1></div>
+        <p class="tagline">{{tagline}}</p>
+        {{draft_chip}}
+        <p class="platform-line label-s">{{platform_line}}</p>
+        {{store_row}}
+      </div>
+      <div class="stage">
+        <div class="frame"><div class="screen">{{hero_shot}}</div></div>
+      </div>
+    </section>
+  </div>
+  <section class="app-section" aria-labelledby="screens-h"><div class="container">
+    <div class="app-label label">{{label_screens}}</div>
+    <div class="rail-wrap">
+      <button class="rail-btn prev" type="button" data-rail-prev hidden aria-label="Previous screenshots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="rail" data-rail>
+{{gallery}}
+      </div>
+      <button class="rail-btn next" type="button" data-rail-next hidden aria-label="Next screenshots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="progress" aria-hidden="true"><span data-rail-bar></span></div>
+  </div></section>
+  <section class="app-section" aria-labelledby="features-h"><div class="container">
+    <div class="app-label label">{{label_features}}</div>
+{{features}}
+  </div></section>
+  <section class="app-section" aria-labelledby="details-h"><div class="container">
+    <div class="app-label label">{{label_details}}</div>
+    <dl class="details">
+{{details}}
+    </dl>
+  </div></section>
+  <section class="app-section" aria-label="Support and privacy"><div class="container">
+    <div class="cards">
+{{support_cards}}
+    </div>
+  </div></section>
+</main>
+</div>
+{{footer}}
+</body>
+</html>

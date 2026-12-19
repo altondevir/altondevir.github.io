@@ -1,0 +1,19 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="lockup" href="/" aria-label="Nagaiware home"><img src="/assets/img/mark.svg" alt="" width="24" height="24"><span>Nagaiware</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+{{nav_items}}
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<div class="menu-sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="bar"><a class="lockup" href="/" aria-label="Nagaiware home"><img src="/assets/img/mark.svg" alt="" width="24" height="24"><span>Nagaiware</span></a>
+    <button class="menu-btn" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav aria-label="Menu"><ul>
+{{menu_items}}
+  </ul></nav>
+</div>
