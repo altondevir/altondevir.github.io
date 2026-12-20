@@ -27,6 +27,12 @@ def load(d):
 released = [a for a in load("apps") if not a.get("draft")]
 drafts = load("drafts")
 
+# Privacy policy pages, served at /privacy/<slug>/. The app links to this exact URL, so it is
+# rendered in the public build too. The board explicitly directed publishing the Kumigen policy
+# (INF-173) even though the Kumigen app page is still a draft, so these paths are exempt from the
+# draft leak check below.
+PRIVACY = [("kumigen", "src/pages/privacy-kumigen.html")]
+
 def app_href(a, draft=False):
     return f"/_drafts/{a['slug']}/" if draft else f"/apps/{a['slug']}/"
 
@@ -133,6 +139,17 @@ def main():
         d = OUT / "apps" / a["slug"]; d.mkdir(parents=True)
         (d / "index.html").write_text(render_app(a, False), encoding="utf-8")
         urls.append(SITE + app_href(a))
+    # privacy policy pages: fixed public URLs because the apps link to them
+    privacy_paths = set()
+    for slug, src in PRIVACY:
+        d = OUT / "privacy" / slug; d.mkdir(parents=True)
+        privacy_paths.add(d / "index.html")
+        page = read(src).replace("{{header}}", header).replace("{{footer}}", footer)
+        if PREVIEW:
+            page = page.replace("{{robots}}", '<meta name="robots" content="noindex, nofollow">').replace("{{canonical}}", "")
+        else:
+            page = page.replace("{{robots}}", "").replace("{{canonical}}", f'<link rel="canonical" href="{SITE}/privacy/{slug}/">')
+        (d / "index.html").write_text(page, encoding="utf-8")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n" if not PREVIEW else "User-agent: *\nDisallow: /\n", encoding="utf-8")
     if PREVIEW:
@@ -146,7 +163,7 @@ def main():
             needles |= {a["slug"].lower(), a["name"].lower(), a.get("short_name", a["name"]).lower()}
         needles |= {"bilingual reader", "bilingual-reader", "_drafts", "paired reader"}
         for f in OUT.rglob("*"):
-            if f.is_file():
+            if f.is_file() and f not in privacy_paths:
                 txt = f.read_bytes().decode("utf-8", "ignore").lower()
                 for n in needles:
                     if n in txt:

@@ -1,0 +1,22 @@
+/* Legal pages (privacy policies). Reuses the studio tokens from site.css. */
+.legal{padding-block:var(--space-7) var(--space-11)}
+@media (min-width:640px){.legal{padding-block:var(--space-9) var(--space-12)}}
+.legal .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--color-text-muted);text-decoration:none}
+.legal .back:hover{color:var(--color-text)}
+.legal .back svg{width:16px;height:16px;stroke:var(--color-accent);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.legal article{max-width:72ch}
+.legal-head{padding-block:var(--space-8) var(--space-7);border-bottom:1px solid var(--color-border)}
+.legal-head h1{margin-top:var(--space-5);font:600 var(--type-display-l)/1 var(--font-display);letter-spacing:-.025em;text-wrap:balance}
+.legal-date{margin-top:var(--space-5);color:var(--color-text-faint)}
+.legal-intro{margin-top:var(--space-8);font-size:var(--type-body-l);line-height:1.6}
+.legal-sections{margin-top:var(--space-8);padding:0;list-style:none}
+.legal-sections>li{padding-block:var(--space-7);border-bottom:1px solid var(--color-border)}
+.legal-sections>li:last-child{border-bottom:0}
+.legal h2{font:500 var(--type-h2)/1.25 var(--font-display);letter-spacing:-.01em;text-wrap:balance}
+.legal-sections p{margin-top:var(--space-4);line-height:1.7}
+@media (prefers-contrast:more){.legal-sections p{color:var(--color-text)}}
+@media print{
+  .site-header,.menu-sheet,.site-footer,.legal .back{display:none}
+  .legal{padding-block:0}
+  .legal-sections>li{break-inside:avoid}
+}
